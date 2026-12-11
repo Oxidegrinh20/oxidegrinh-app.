@@ -1,1 +1,292 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="https://telegram.org/js/telegram-web-app.js"></script><style> *{box-sizing:border-box}body{margin:0;font:16px -apple-system,BlinkMacSystemFont,sans-serif;background:var(--tg-theme-bg-color,#101827);color:var(--tg-theme-text-color,#fff)}main{max-width:600px;margin:auto;padding:24px 20px 100px;animation:appear .4s ease}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}small{opacity:.65}h1{font-size:28px}article{background:var(--tg-theme-secondary-bg-color,#1c293c);border-radius:24px;padding:24px;margin:18px 0}button{font:inherit;color:inherit;border:0;cursor:pointer}article button{background:#278bea;color:white;border-radius:14px;padding:14px;width:100%}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--tg-theme-secondary-bg-color,#182335);padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid #8883}nav button{flex:1;background:none;opacity:.55;font-size:12px}nav button.active{opacity:1;color:#3498ff}svg{display:block;margin:0 auto 5px;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8}input{width:100%;padding:12px;border-radius:12px;border:1px solid #8885;background:transparent;color:inherit;font:inherit;margin:10px 0}</style></head><body><main id="view"></main><nav><button onclick="show(0)"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/></svg>Главная</button><button onclick="show(1)"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0116 0v3"/></svg>Профиль</button><button onclick="show(2)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>Настройки</button></nav><script>const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();let name=tg?.initDataUnsafe?.user?.first_name||'Гость';try{name=localStorage.getItem('mini_name')||name}catch(e){}const v=document.getElementById('view');function show(i){document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i===j));v.innerHTML=['<small>MINI APP / 1.0</small><h1>Добро пожаловать</h1><article><small>ВАШЕ ПРОСТРАНСТВО</small><h2>Mini App</h2><p>Главное меню готово. Здесь появятся новые возможности.</p><button onclick="show(1)">Открыть профиль</button></article>','<h1>Профиль</h1><article><h2 id="username"></h2><label>Ваше имя<input id="nm" maxlength="40"></label><button onclick="save()">Сохранить</button></article>','<h1>Настройки</h1><article><h2>О приложении</h2><p>Версия 1.0</p><p id="mode"></p><button onclick="show(0)">На главную</button></article>'][i];if(i===1){document.getElementById('username').textContent=name;document.getElementById('nm').value=name}if(i===2)document.getElementById('mode').textContent=tg?.initData?'Режим Telegram':'Режим браузера'}function save(){name=document.getElementById('nm').value.trim()||'Гость';try{localStorage.setItem('mini_name',name)}catch(e){}show(1)}show(0)</script></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Winter Mini App 2.0</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+body{
+margin:0;
+font:16px -apple-system,BlinkMacSystemFont,sans-serif;
+background:radial-gradient(ellipse at top,#245b83,#071525 75%);
+color:#eefaff;
+min-height:100vh;
+}
+main{
+max-width:600px;
+margin:auto;
+padding:30px 18px 110px;
+position:relative;
+z-index:1;
+}
+small{
+opacity:.7;
+letter-spacing:2px;
+}
+h1{
+font-size:28px;
+}
+article{
+background:linear-gradient(145deg,#a8ddff26,#7bb9ef0d);
+border:1px solid #b9e7ff40;
+border-radius:24px;
+padding:24px;
+margin:18px 0;
+box-shadow:0 18px 45px #0003;
+backdrop-filter:blur(12px);
+}
+button{
+font:inherit;
+color:inherit;
+border:0;
+cursor:pointer;
+transition:transform .2s;
+}
+button:active{
+transform:scale(.96);
+}
+article button{
+background:linear-gradient(110deg,#2375bb,#387dc5);
+color:white;
+border-radius:14px;
+padding:14px;
+width:100%;
+}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+display:flex;
+z-index:3;
+background:#0b2035ed;
+backdrop-filter:blur(20px);
+padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+border-top:1px solid #a9dfff33;
+}
+nav button{
+flex:1;
+background:none;
+opacity:.55;
+font-size:12px;
+transition:all .25s;
+}
+nav button.active{
+opacity:1;
+color:#a8e5ff;
+transform:translateY(-3px);
+}
+svg{
+display:block;
+margin:0 auto 5px;
+width:25px;
+height:25px;
+fill:none;
+stroke:currentColor;
+stroke-width:1.8;
+}
+input{
+width:100%;
+padding:12px;
+border-radius:12px;
+border:1px solid #8885;
+background:transparent;
+color:white;
+font:inherit;
+margin:10px 0;
+}
+.enter{
+animation:appear .4s ease both;
+}
+@keyframes appear{
+from{
+opacity:0;
+transform:translateY(12px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+.snow{
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+}
+.flake{
+position:absolute;
+top:-25px;
+color:#e4f7ff;
+animation:fall linear infinite;
+opacity:.65;
+}
+@keyframes fall{
+to{
+transform:translate(30px,110vh) rotate(180deg);
+}
+}
+.winter{
+font-size:85px;
+text-align:center;
+filter:drop-shadow(0 0 25px #74d9ff);
+animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+50%{
+transform:translateY(-8px);
+}
+}
+@media(prefers-reduced-motion:reduce){
+*{
+animation:none!important;
+transition:none!important;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow"></div>
+<main id="view"></main>
+
+<nav>
+<button onclick="show(0)">
+<svg viewBox="0 0 24 24">
+<path d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"/>
+</svg>
+Главная
+</button>
+
+<button onclick="show(1)">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="7" r="4"/>
+<path d="M4 22v-3a8 8 0 0116 0v3"/>
+</svg>
+Профиль
+</button>
+
+<button onclick="show(2)">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="4"/>
+<path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/>
+</svg>
+Настройки
+</button>
+</nav>
+
+<script>
+const tg=window.Telegram?.WebApp;
+
+try{
+tg?.ready();
+tg?.expand();
+tg?.setHeaderColor("#102b49");
+tg?.setBackgroundColor("#071525");
+}catch(e){}
+
+let username=tg?.initDataUnsafe?.user?.first_name||"Гость";
+
+try{
+username=localStorage.getItem("mini_name")||username;
+}catch(e){}
+
+const view=document.getElementById("view");
+
+function show(i){
+
+view.classList.remove("enter");
+void view.offsetWidth;
+view.classList.add("enter");
+
+document.querySelectorAll("nav button").forEach((b,j)=>{
+b.classList.toggle("active",i===j);
+});
+
+view.innerHTML=[
+
+`
+<small>WINTER UPDATE 2.0</small>
+<h1>Добро пожаловать!</h1>
+<article>
+<div class="winter">❄️</div>
+<small>ЗИМНИЙ СЕЗОН</small>
+<h2>Oxidy Winter</h2>
+<p>Добро пожаловать в зимнее пространство!</p>
+<button onclick="show(1)">Мой профиль</button>
+</article>
+`,
+
+`
+<small>WINTER 2.0</small>
+<h1>Профиль</h1>
+<article>
+<div class="winter">☃️</div>
+<h2 id="username"></h2>
+<label>Ваше имя</label>
+<input id="nm" maxlength="40">
+<button onclick="save()">Сохранить</button>
+</article>
+`,
+
+`
+<small>WINTER 2.0</small>
+<h1>Настройки</h1>
+<article>
+<h2>О приложении</h2>
+<p>Версия 2.0 — Winter Update</p>
+<p id="mode"></p>
+<button onclick="show(0)">На главную</button>
+</article>
+`
+
+][i];
+
+if(i===1){
+document.getElementById("username").textContent=username;
+document.getElementById("nm").value=username;
+}
+
+if(i===2){
+document.getElementById("mode").textContent=
+tg?.initData?"Режим Telegram":"Режим браузера";
+}
+}
+
+function save(){
+username=document.getElementById("nm").value.trim()||"Гость";
+
+try{
+localStorage.setItem("mini_name",username);
+}catch(e){}
+
+show(1);
+}
+
+show(0);
+
+for(let i=0;i<30;i++){
+
+const f=document.createElement("span");
+
+f.className="flake";
+f.textContent=i%4===0?"❄":"•";
+
+f.style.cssText=`
+left:${Math.random()*100}%;
+font-size:${8+Math.random()*12}px;
+animation-duration:${7+Math.random()*10}s;
+animation-delay:-${Math.random()*15}s;
+`;
+
+document.getElementById("snow").appendChild(f);
+}
+</script>
+
+</body>
+</html>
