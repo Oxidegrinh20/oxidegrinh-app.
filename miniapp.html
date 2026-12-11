@@ -1,2 +1,426 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Oxidy 4.6</title><script async src="https://telegram.org/js/telegram-web-app.js" onload="try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}"></script><style>
-:root{color-scheme:dark;--bg:#111116;--card:#1b1924;--border:#393243;--purple:#8950cc;--light:#c99aff;--gold:#f2cc70;--muted:#a5a0b2}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:#f7f5ff;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif}button,input,select{font:inherit}button{color:inherit;cursor:pointer;transition:transform .15s}button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:default}header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:12px;background:#19171ff5;border-bottom:1px solid var(--border);border-radius:0 0 22px 22px;backdrop-filter:blur(18px)}.logo,.avatar{display:grid;place-items:center;background:linear-gradient(140deg,#b184ee,#6333ad);border-radius:12px;width:44px;height:48px;font-size:30px;font-weight:900}.balance{flex:1;background:#25212e;border:1px solid var(--border);border-radius:13px;padding:12px;font-weight:800}.gold{color:var(--gold)}.muted,small{color:var(--muted)}.iconbtn{background:#2b2436;border:1px solid #514060;width:42px;height:44px;border-radius:12px;font-size:22px}main{max-width:650px;margin:auto;padding:18px 13px 115px}h1{font-size:30px;letter-spacing:-1px;margin:10px 0 20px}h2{font-size:20px;margin:9px 0 14px}h3{margin:8px 0}.tag{font-size:11px;color:var(--light);font-weight:800;letter-spacing:1.5px}.card{background:var(--card);border:1px solid var(--border);border-radius:19px;padding:16px;margin:12px 0}.hero{padding:23px;background:radial-gradient(ellipse at top right,#603477,#251a35 65%);border:1px solid #593b78;border-radius:23px}.hero p{color:#d0b9e4;line-height:1.5}.primary,.secondary,.menu{border:1px solid #a478dc;background:linear-gradient(135deg,#9b62d8,#7543b9);padding:13px 16px;border-radius:13px;font-weight:750}.secondary,.menu{background:#282332;border-color:#51465f}.full,.menu{width:100%}.menu{text-align:left;margin:5px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.scroll{display:flex;overflow:auto;gap:10px}.item{min-width:120px;background:#201d29;border:1px solid var(--border);padding:9px;border-radius:15p
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAND BATTLE WINTER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:linear-gradient(160deg,#081426,#193553);
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ padding-bottom:90px
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:18px;
+ background:#10243b
+}
+h2{text-align:center}
+button{
+ border:1px solid #52789e;
+ border-radius:8px;
+ background:#193653;
+ color:white;
+ padding:12px;
+ cursor:pointer
+}
+.primary{
+ background:linear-gradient(135deg,#98e4ff,#4186cb);
+ color:#081426;
+ font-weight:bold;
+ width:100%
+}
+.page{padding:16px;max-width:600px;margin:auto}
+[hidden]{display:none!important}
+.wheel{
+ position:relative;
+ width:260px;
+ height:260px;
+ margin:30px auto;
+ border-radius:50%;
+ background:conic-gradient(
+ #39d879 0 var(--percent,50%),
+ #263d59 var(--percent,50%) 100%
+ );
+ border:5px solid #82b7dd;
+ box-shadow:0 0 30px #77caff44;
+ display:grid;
+ place-items:center
+}
+.center{
+ width:76%;
+ height:76%;
+ display:grid;
+ place-content:center;
+ text-align:center;
+ border-radius:50%;
+ background:#14263c
+}
+.center strong{font-size:38px}
+.center small{font-size:11px;color:#a8cce8}
+.pointer{
+ position:absolute;
+ inset:-7px;
+ transition:transform 3s cubic-bezier(.12,.72,.16,1)
+}
+.pointer:before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:calc(50% - 13px);
+ border-left:13px solid transparent;
+ border-right:13px solid transparent;
+ border-top:25px solid white
+}
+.presets{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+ margin:15px 0
+}
+.active{border-color:#96e7ff;background:#315c80}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px
+}
+.item{
+ aspect-ratio:1;
+ position:relative;
+ overflow:hidden;
+ border:1px solid #52789e;
+ border-radius:8px;
+ background:radial-gradient(#36577b,#142439)
+}
+.art{
+ position:absolute;
+ inset:18px 0;
+ display:grid;
+ place-items:center;
+ font-size:44px
+}
+.item img{
+ width:100%;
+ height:100%;
+ object-fit:contain
+}
+.price{
+ position:absolute;
+ top:5px;
+ left:5px;
+ font-size:11px;
+ color:#ffda83
+}
+.name{
+ position:absolute;
+ bottom:0;
+ width:100%;
+ padding:6px 2px;
+ background:#10243bdd;
+ font-size:10px;
+ text-align:center
+}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ display:flex;
+ background:#10243b;
+ padding:10px;
+ gap:5px;
+ z-index:20
+}
+nav button{flex:1;font-size:11px;padding:12px 4px}
+input{
+ width:100%;
+ padding:14px;
+ border:1px solid #52789e;
+ background:#14263c;
+ color:white;
+ border-radius:8px;
+ margin:10px 0;
+ font-size:16px
+}
+.snow{
+ position:fixed;
+ top:-20px;
+ color:white;
+ pointer-events:none;
+ z-index:30;
+ animation:fall linear infinite
+}
+@keyframes fall{
+ to{transform:translate(30px,110vh)}
+}
+#result{
+ text-align:center;
+ min-height:35px;
+ padding:12px
+}
+</style>
+</head>
+<body>
+
+<header>
+ <strong>❄ STAND BATTLE</strong>
+ <button onclick="showPage('wallet')">
+  <span id="balance">0</span> G ＋
+ </button>
+</header>
+
+<section class="page" id="upgrade">
+<h2>WINTER EDITION</h2>
+
+<div class="wheel" id="wheel">
+ <div class="pointer" id="pointer"></div>
+ <div class="center">
+  <strong id="percent">50%</strong>
+  <small>ДЕМО КОЛЕСА</small>
+ </div>
+</div>
+
+<div class="presets">
+ <button onclick="selectPercent(10,this)">10%</button>
+ <button onclick="selectPercent(20,this)">20%</button>
+ <button onclick="selectPercent(30,this)">30%</button>
+ <button onclick="selectPercent(50,this)">50%</button>
+ <button onclick="selectPercent(70,this)">70%</button>
+ <button onclick="selectPercent(90,this)">90%</button>
+</div>
+
+<button class="primary" id="spinButton" onclick="spin()">
+ ПРОКРУТИТЬ
+</button>
+
+<div id="result"></div>
+<p style="text-align:center;color:#a8cce8;font-size:12px">
+ Бесплатное вращение без ставок и изменения баланса.
+</p>
+
+<h2>Коллекция</h2>
+<div class="grid" id="catalog"></div>
+</section>
+
+<section class="page" id="wallet" hidden>
+ <h2>❄ Зимний кошелёк</h2>
+ <h2><span id="walletBalance">0</span> G</h2>
+ <input type="number" id="amount" placeholder="Введите сумму G">
+ <button class="primary" onclick="addBalance()">
+ Начислить бесплатно
+ </button>
+ <div class="presets">
+  <button onclick="addMoney(1000)">1 000</button>
+  <button onclick="addMoney(100000)">100 000</button>
+  <button onclick="addMoney(1000000)">1 000 000</button>
+ </div>
+ <p>Только виртуальные игровые очки.</p>
+</section>
+
+<section class="page" id="inventory" hidden>
+ <h2>Мой инвентарь</h2>
+ <div class="grid" id="inventoryGrid"></div>
+</section>
+
+<section class="page" id="menu" hidden>
+ <h2>Настройки</h2>
+ <button onclick="toggleSnow()">Включить / выключить снег</button>
+ <br><br>
+ <button onclick="toggleSound()">Включить / выключить звук</button>
+ <br><br>
+ <button onclick="showPage('inventory')">Мой инвентарь</button>
+</section>
+
+<nav>
+ <button onclick="showPage('upgrade')">Апгрейд</button>
+ <button onclick="showPage('wallet')">Кошелёк</button>
+ <button onclick="showPage('inventory')">Инвентарь</button>
+ <button onclick="showPage('menu')">Меню</button>
+</nav>
+
+<script>
+let balance=0;
+let inventory=[];
+let percent=50;
+let angle=0;
+let spinning=false;
+let sound=true;
+let snowEnabled=true;
+
+try{
+ balance=Number(localStorage.getItem('winterBalance'))||0;
+ inventory=JSON.parse(localStorage.getItem('winterInventory'))||[];
+}catch(e){}
+
+const skins=Array.from({length:360},(_,i)=>({
+ id:i,
+ name:['Ice Crystal','Aurora','Frost','Winter','Diamond','Snowstorm'][i%6]+' #'+(i+1),
+ price:100+i*25,
+ art:['❄','💎','🔷','🌌','✨','🧊'][i%6]
+}));
+
+function save(){
+ try{
+  localStorage.setItem('winterBalance',balance);
+  localStorage.setItem('winterInventory',JSON.stringify(inventory));
+ }catch(e){}
+ update();
+}
+
+function update(){
+ document.getElementById('balance').textContent=balance.toLocaleString();
+ document.getElementById('walletBalance').textContent=balance.toLocaleString();
+ renderInventory();
+}
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==id);
+ window.scrollTo(0,0);
+ update();
+}
+
+function selectPercent(p,button){
+ if(spinning)return;
+ percent=p;
+ document.getElementById('percent').textContent=p+'%';
+ document.getElementById('wheel').style.setProperty('--percent',p+'%');
+ document.querySelectorAll('.presets button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+}
+
+function spin(){
+ if(spinning)return;
+ spinning=true;
+
+ const button=document.getElementById('spinButton');
+ button.disabled=true;
+ button.textContent='ВРАЩЕНИЕ...';
+
+ const stop=Math.random()*360;
+ angle=Math.ceil(angle/360)*360+1440+stop;
+
+ document.getElementById('pointer').style.transform='rotate('+angle+'deg)';
+
+ setTimeout(()=>{
+  const green=stop<percent*3.6;
+
+  document.getElementById('result').textContent=
+   green?'Указатель в зелёной зоне':'Указатель вне зелёной зоны';
+
+  document.getElementById('result').style.color=
+   green?'#73efa0':'#a8cce8';
+
+  tone(green);
+  spinning=false;
+  button.disabled=false;
+  button.textContent='ПРОКРУТИТЬ';
+ },3100);
+}
+
+function addMoney(n){
+ if(!Number.isFinite(n)||n<=0)return;
+ balance=Math.min(1000000000000,balance+Math.floor(n));
+ save();
+}
+
+function addBalance(){
+ addMoney(Number(document.getElementById('amount').value));
+ document.getElementById('amount').value='';
+}
+
+function buy(id){
+ const item=skins[id];
+ if(balance<item.price){
+  alert('Недостаточно игровых очков');
+  return;
+ }
+ balance-=item.price;
+ inventory.push(id);
+ save();
+}
+
+function sell(index){
+ const id=inventory[index];
+ if(id===undefined)return;
+ balance+=Math.floor(skins[id].price*.65);
+ inventory.splice(index,1);
+ save();
+}
+
+function card(item,action){
+ return `<button class="item" onclick="${action}">
+ <span class="price">${item.price} G</span>
+ <div class="art">${item.art}</div>
+ <div class="name">${item.name}</div>
+ </button>`;
+}
+
+document.getElementById('catalog').innerHTML=
+ skins.map(s=>card(s,'buy('+s.id+')')).join('');
+
+function renderInventory(){
+ document.getElementById('inventoryGrid').innerHTML=
+ inventory.length
+ ?inventory.map((id,i)=>card(skins[id],'confirmSale('+i+')')).join('')
+ :'<p>Инвентарь пуст</p>';
+}
+
+function confirmSale(i){
+ if(confirm('Продать предмет за игровые очки?'))sell(i);
+}
+
+function tone(ok){
+ if(!sound)return;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  const ctx=new Audio();
+  const oscillator=ctx.createOscillator();
+  const gain=ctx.createGain();
+  oscillator.connect(gain);
+  gain.connect(ctx.destination);
+  oscillator.frequency.value=ok?660:180;
+  gain.gain.value=.04;
+  oscillator.start();
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);
+  oscillator.stop(ctx.currentTime+.5);
+  oscillator.onended=()=>ctx.close();
+ }catch(e){}
+}
+
+function toggleSound(){
+ sound=!sound;
+}
+
+function createSnow(){
+ document.querySelectorAll('.snow').forEach(s=>s.remove());
+ if(!snowEnabled)return;
+ for(let i=0;i<35;i++){
+  const snow=document.createElement('span');
+  snow.className='snow';
+  snow.textContent='❄';
+  snow.style.left=Math.random()*100+'vw';
+  snow.style.fontSize=5+Math.random()*12+'px';
+  snow.style.opacity=.3+Math.random()*.6;
+  snow.style.animationDuration=5+Math.random()*10+'s';
+  snow.style.animationDelay=-Math.random()*12+'s';
+  document.body.appendChild(snow);
+ }
+}
+
+function toggleSnow(){
+ snowEnabled=!snowEnabled;
+ createSnow();
+}
+
+createSnow();
+update();
+</script>
+</body>
+</html>
